@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas | DE-WISE LEARNING FIELD INSTITUTE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0b1d3a,#123456);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+header{
+    text-align:center;
+    padding:40px 20px;
+    animation:fadeDown 1.5s ease;
+}
+
+header h1{
+    font-size:2.6rem;
+    color:#ffeb3b;
+    letter-spacing:2px;
+    text-shadow:0 0 15px rgba(255,235,59,.8);
+}
+
+/* ===== TYPEWRITER GREETINGS ===== */
+.changing-text{
+    margin-top:15px;
+    font-size:1.3rem;
+    font-weight:800;
+    min-height:45px;
+    background:linear-gradient(90deg,#ffffff,#ffd700,#ffffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-size:200% auto;
+    animation:shimmer 3s linear infinite;
+}
+
+@keyframes shimmer{
+    to{ background-position:200% center; }
+}
+
+/* ===== GALLERY ===== */
+.gallery-wrapper{
+    padding:30px 20px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.gallery{
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    padding-bottom:20px;
+}
+
+.gallery::-webkit-scrollbar{
+    height:8px;
+}
+.gallery::-webkit-scrollbar-thumb{
+    background:#ffeb3b;
+    border-radius:10px;
+}
+
+.card{
+    min-width:280px;
+    background:rgba(255,255,255,0.12);
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+    transform:translateY(40px);
+    opacity:0;
+    animation:slideUp 1s forwards;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card .text{
+    padding:20px;
+    text-align:center;
+}
+
+.card h3{
+    color:#ffeb3b;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#f0f0f0;
+}
+
+/* ===== TEXT-ONLY CARD ===== */
+.text-only{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.1rem;
+    font-weight:600;
+    color:#fff;
+    min-height:260px;
+    background:linear-gradient(135deg,#8b0000,#0b3d2e);
+    text-shadow:0 0 10px rgba(255,215,0,.6);
+}
+
+/* ===== WHATSAPP BUTTON ===== */
+.whatsapp-share{
+    text-align:center;
+    margin:40px 0;
+}
+
+.whatsapp-share a{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 28px;
+    background:#25D366;
+    color:#fff;
+    font-weight:700;
+    text-decoration:none;
+    border-radius:40px;
+    box-shadow:0 10px 25px rgba(37,211,102,.5);
+    transition:.3s ease;
+}
+
+.whatsapp-share a:hover{
+    background:#1ebc59;
+    transform:translateY(-4px);
+}
+
+/* ===== SNOW ===== */
+.snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+}
+
+.snow span{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:snowFall linear infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp{
+    to{transform:translateY(0);opacity:1;}
+}
+@keyframes fadeDown{
+    from{opacity:0;transform:translateY(-30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+@keyframes snowFall{
+    from{transform:translateY(-10px);}
+    to{transform:translateY(100vh);}
+}
+
+@media(max-width:600px){
+    header h1{font-size:2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎄 MERRY CHRISTMAS TO YOU 🎄</h1>
+    <p id="changingText" class="changing-text"></p>
+</header>
+
+<div class="gallery-wrapper">
+<div class="gallery" id="gallery">
+
+<!-- TEXT ONLY CARD -->
+<div class="card text-only">
+    <div>
+        May this Christmas bring you<br>
+        <strong>Joy • Peace • Love • Hope</strong><br>
+        and endless blessings 🎁
+    </div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf">
+<div class="text">
+<h3>Joy & Peace</h3>
+<p>Wishing love and happiness this season.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543">
+<div class="text">
+<h3>Warm Wishes</h3>
+<p>May laughter fill your home.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750">
+<div class="text">
+<h3>Happy Holidays</h3>
+<p>Sending blessings to your family.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="whatsapp-share">
+<a id="waShare" href="#" target="_blank">💬 Share Christmas Wishes on WhatsApp</a>
+</div>
+
+<div class="snow" id="snow"></div>
+
+<script>
+// ===== TYPEWRITER TEXT =====
+const greetings=[
+"May the joy of Christmas fill your heart and home 🎄",
+"May God bless you with peace, love, and success ✨",
+"Wishing you divine favor and abundant blessings 🙏",
+"Peace on earth and goodwill to all this Christmas 🌟",
+"Happy Holidays and a Prosperous New Year 🎁"
+];
+
+let t=0,c=0;
+const el=document.getElementById("changingText");
+
+function type(){
+    if(c<greetings[t].length){
+        el.textContent+=greetings[t][c++];
+        setTimeout(type,60);
+    }else setTimeout(erase,3000);
+}
+function erase(){
+    if(c>0){
+        el.textContent=greetings[t].slice(0,--c);
+        setTimeout(erase,40);
+    }else{
+        t=(t+1)%greetings.length;
+        setTimeout(type,600);
+    }
+}
+type();
+
+// ===== AUTO SCROLL =====
+const gallery=document.getElementById("gallery");
+let scroll=0;
+setInterval(()=>{
+    scroll+=300;
+    if(scroll>=gallery.scrollWidth) scroll=0;
+    gallery.scrollTo({left:scroll,behavior:"smooth"});
+},4000);
+
+// ===== SNOW =====
+const snow=document.getElementById("snow");
+for(let i=0;i<70;i++){
+    let s=document.createElement("span");
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(Math.random()*5+5)+"s";
+    s.style.opacity=Math.random();
+    s.style.width=s.style.height=Math.random()*6+2+"px";
+    snow.appendChild(s);
+}
+
+// ===== WHATSAPP SHARE =====
+const msg=`🎄 Merry Christmas 🎄
+With Love
+We wish you Joy, Peace, Love, and Abundant Blessings.
+
+✨ Happy Holidays! ✨`;
+
+document.getElementById("waShare").href=
+"https://wa.me/?text="+encodeURIComponent(msg+"\n"+location.href);
+</script>
+
+</body>
+</html>
